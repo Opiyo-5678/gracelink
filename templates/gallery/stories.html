@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Impact Stories - Grace Link Springs of Hope{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); padding: 4rem 0; color: white; text-align: center;">
+    <div class="container">
+        <h1 style="color: white; margin-bottom: 0.5rem;">Impact Stories</h1>
+        <p style="font-size: 1.25rem;">Real stories of hope, transformation, and empowerment</p>
+    </div>
+</section>
+
+<!-- Stories -->
+<section class="section">
+    <div class="container">
+        {% if page_obj %}
+        <div class="grid-2">
+            {% for story in page_obj %}
+            <div class="card">
+                <img src="{{ story.featured_image.url }}" alt="{{ story.title }}" class="card-image">
+                <div class="card-content">
+                    {% if story.subtitle %}
+                    <p class="card-meta" style="color: var(--color-accent); font-weight: 600;">{{ story.subtitle }}</p>
+                    {% endif %}
+                    <h3 class="card-title">{{ story.title }}</h3>
+                    {% if story.person_name %}
+                    <p class="card-meta"><strong>{{ story.person_name }}</strong>{% if story.location %} - {{ story.location }}{% endif %}</p>
+                    {% endif %}
+                    <p class="card-text">{{ story.story|truncatewords:30 }}</p>
+                    <a href="{% url 'gallery:story_detail' story.pk %}" class="btn btn-secondary">Read Full Story</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 2rem;">
+            {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-outline">← Previous</a>
+            {% endif %}
+            
+            <span style="padding: 0.75rem 1rem; background: var(--color-light-gray); border-radius: 4px;">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            </span>
+            
+            {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="btn btn-outline">Next →</a>
+            {% endif %}
+        </div>
+        {% endif %}
+        
+        {% else %}
+        <div class="text-center" style="padding: 4rem 0;">
+            <h3>Stories Coming Soon</h3>
+            <p>We're collecting inspiring stories from our community. Check back soon!</p>
+            <p style="margin-top: 2rem;"><a href="{% url 'home' %}" class="btn btn-primary">Return to Homepage</a></p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="section section-gray">
+    <div class="container text-center">
+        <h2>Be Part of Someone's Story</h2>
+        <p style="font-size: 1.125rem; margin-bottom: 2rem;">Your support creates these life-changing moments</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'get_involved' %}#donate" class="btn btn-accent btn-lg">Donate Now</a>
+            <a href="{% url 'volunteers:volunteer' %}" class="btn btn-primary btn-lg">Volunteer</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ story.title }} - Grace Link Springs of Hope{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); padding: 4rem 0; color: white; text-align: center;">
+    <div class="container">
+        <div style="max-width: 800px; margin: 0 auto;">
+            {% if story.subtitle %}
+            <p style="font-size: 1rem; margin-bottom: 1rem;">{{ story.subtitle }}</p>
+            {% endif %}
+            <h1 style="color: white; margin-bottom: 1rem;">{{ story.title }}</h1>
+            {% if story.person_name %}
+            <p style="font-size: 1.125rem;"><strong>{{ story.person_name }}</strong>{% if story.location %} - {{ story.location }}{% endif %}</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Image -->
+<section class="section" style="padding-top: 0;">
+    <div class="container">
+        <div style="max-width: 1000px; margin: -3rem auto 0;">
+            <img src="{{ story.featured_image.url }}" alt="{{ story.title }}" style="width: 100%; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.15);">
+        </div>
+    </div>
+</section>
+
+<!-- Story Content -->
+<section class="section">
+    <div class="container">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="card">
+                <div class="card-content" style="font-size: 1.125rem; line-height: 1.8;">
+                    {{ story.story|linebreaks }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Stories -->
+{% if related_stories %}
+<section class="section section-gray">
+    <div class="container">
+        <h2 class="text-center mb-3">More Stories</h2>
+        <div class="grid-3">
+            {% for related in related_stories %}
+            <div class="card">
+                <img src="{{ related.featured_image.url }}" alt="{{ related.title }}" class="card-image">
+                <div class="card-content">
+                    <h3 class="card-title">{{ related.title }}</h3>
+                    {% if related.person_name %}
+                    <p class="card-meta"><strong>{{ related.person_name }}</strong></p>
+                    {% endif %}
+                    <p class="card-text">{{ related.story|truncatewords:20 }}</p>
+                    <a href="{% url 'gallery:story_detail' related.pk %}" class="btn btn-secondary">Read Story</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Call to Action -->
+<section class="section" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); color: white; text-align: center; padding: 4rem 0;">
+    <div class="container">
+        <h2 style="color: white; margin-bottom: 1rem;">Help Create More Success Stories</h2>
+        <p style="font-size: 1.25rem; margin-bottom: 2rem;">Your support transforms lives in our community</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'get_involved' %}#donate" class="btn btn-accent btn-lg">Donate</a>
+            <a href="{% url 'volunteers:volunteer' %}" class="btn btn-outline btn-lg" style="border-color: white; color: white;">Volunteer</a>
+        </div>
+    </div>
+</section>
+
+<!-- Back to Stories -->
+<section class="section">
+    <div class="container text-center">
+        <a href="{% url 'gallery:stories' %}" class="btn btn-secondary">← Back to All Stories</a>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Photo & Video Gallery - Grace Link Springs of Hope{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); padding: 4rem 0; color: white; text-align: center;">
+    <div class="container">
+        <h1 style="color: white; margin-bottom: 0.5rem;">Photo & Video Gallery</h1>
+        <p style="font-size: 1.25rem;">Capturing moments of impact and transformation</p>
+    </div>
+</section>
+
+<!-- Category Filter -->
+{% if categories %}
+<section class="section-gray" style="padding: 1rem 0;">
+    <div class="container">
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'gallery:gallery' %}" class="btn btn-primary">All</a>
+            {% for category in categories %}
+            <a href="{% url 'gallery:gallery' %}?category={{ category.id }}" class="btn btn-outline">{{ category.name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Photo Gallery -->
+{% if images %}
+<section class="section">
+    <div class="container">
+        <h2 class="text-center mb-3">Photos</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+            {% for image in images %}
+            <div style="position: relative; overflow: hidden; border-radius: 8px; height: 300px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <img src="{{ image.image.url }}" alt="{{ image.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding: 1rem; color: white;">
+                    <h4 style="color: white; margin: 0; font-size: 1rem;">{{ image.title }}</h4>
+                    {% if image.description %}
+                    <p style="margin: 0.5rem 0 0; font-size: 0.875rem; color: rgba(255,255,255,0.9);">{{ image.description|truncatewords:10 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Video Gallery -->
+{% if videos %}
+<section class="section section-gray">
+    <div class="container">
+        <h2 class="text-center mb-3">Videos</h2>
+        <div class="grid-2">
+            {% for video in videos %}
+            <div class="card">
+                <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+                    <iframe src="{{ video.get_youtube_embed_url }}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">{{ video.title }}</h3>
+                    {% if video.description %}
+                    <p class="card-text">{{ video.description }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- No Content Message -->
+{% if not images and not videos %}
+<section class="section">
+    <div class="container text-center" style="padding: 4rem 0;">
+        <h3>Gallery Coming Soon</h3>
+        <p>We're building our photo and video gallery. Check back soon!</p>
+        <p style="margin-top: 2rem;"><a href="{% url 'home' %}" class="btn btn-primary">Return to Homepage</a></p>
+    </div>
+</section>
+{% endif %}
+
+<!-- Call to Action -->
+<section class="section">
+    <div class="container text-center">
+        <h2>Want to See More?</h2>
+        <p style="font-size: 1.125rem; margin-bottom: 2rem;">Visit us or get involved to experience our impact firsthand</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'gallery:stories' %}" class="btn btn-primary btn-lg">Read Impact Stories</a>
+            <a href="{% url 'contact' %}" class="btn btn-accent btn-lg">Contact Us</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

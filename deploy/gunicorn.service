@@ -1,0 +1,12 @@
+[Unit]
+Description=gunicorn daemon for Grace Link
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/path/to/gracelink_website
+ExecStart=/path/to/venv/bin/gunicorn --workers 3 --bind unix:/run/gunicorn.sock gracelink.wsgi:application
+
+[Install]
+WantedBy=multi-user.target

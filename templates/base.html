@@ -1,0 +1,266 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Grace Link Springs of Hope - Empowering communities through education, elderly care, and sustainable development in Kilifi, Kenya">
+    <meta name="keywords" content="Grace Link, Springs of Hope, Kilifi, Kenya, education, elderly care, community development, GRASP Academy, CBO">
+    <title>{% block title %}Grace Link Springs of Hope{% endblock %}</title>
+    <link rel="icon" type="image/jpeg" href="{% static 'images/logo.jpg' %}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Font Awesome (for social icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <!-- Top Bar -->
+        <div class="header-top">
+            <div class="container">
+                <div class="header-contact">
+                    <a href="mailto:graspecenter@gmail.com">graspecenter@gmail.com</a>
+                    <a href="tel:+254725758842">+254 725 758 842</a>
+                </div>
+                <div class="header-social">
+                    <span>Follow Us:</span>
+                    <a href="https://web.facebook.com/profile.php?id=61583057136603"
+   aria-label="Facebook"
+   target="_blank" rel="noopener"
+   style="display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background-color:#1877F2;color:#fff;font-size:10px;margin-right:10px;text-decoration:none;transition:all 0.3s ease;"
+   onmouseover="this.style.transform='translateY(-3px)';this.style.backgroundColor='#145dbf';"
+   onmouseout="this.style.transform='translateY(0)';this.style.backgroundColor='#1877F2';">
+    <i class="fab fa-facebook-f"></i>
+</a>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/254725758842"
+   aria-label="WhatsApp"
+   target="_blank" rel="noopener"
+   style="display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background-color:#25D366;color:#fff;font-size:10px;margin-right:10px;text-decoration:none;transition:all 0.3s ease;"
+   onmouseover="this.style.transform='translateY(-3px)';this.style.backgroundColor='#1ebe57';"
+   onmouseout="this.style.transform='translateY(0)';this.style.backgroundColor='#25D366';">
+    <i class="fab fa-whatsapp"></i>
+</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Header -->
+        <div class="header-main">
+            <div class="container">
+                <div class="header-content">
+                    <!-- Logo -->
+                    <a href="{% url 'home' %}" class="logo">
+                        <img src="{% static 'images/logo.jpg' %}" alt="Grace Link Springs of Hope Logo">
+                        <div class="logo-text">
+                            <span class="org-name">GRACE LINK</span>
+                            <span class="org-tagline">Springs of Hope Organization</span>
+                        </div>
+                    </a>
+                    
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        ☰
+                    </button>
+                    
+                    <!-- Navigation -->
+                    <nav class="main-nav" id="mainNav">
+                        <ul>
+                            <li><a href="{% url 'home' %}" class="{% if request.path == '/' %}active{% endif %}">Home</a></li>
+                            
+                            <li>
+                                <a href="{% url 'about' %}">About Us</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="{% url 'about' %}#our-story">Our Story</a></li>
+                                    <li><a href="{% url 'about' %}#vision-mission">Vision & Mission</a></li>
+                                    <li><a href="{% url 'about' %}#team">Our Team</a></li>
+                                    <li><a href="{% url 'about' %}#values">Core Values</a></li>
+                                </ul>
+                            </li>
+                            
+                            <li>
+                                <a href="{% url 'programs:list' %}">Our Programs</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="{% url 'programs:list' %}?type=grasp_academy">GRASP Academy</a></li>
+                                    <li><a href="{% url 'programs:list' %}?type=elderly_care">Elderly Care & Protection</a></li>
+                                    <li><a href="{% url 'programs:list' %}?type=youth_empowerment">Youth & Women Empowerment</a></li>
+                                    <li><a href="{% url 'programs:list' %}?type=community_dev">Community Development</a></li>
+                                </ul>
+                            </li>
+                            
+                            <li>
+                                <a href="{% url 'gallery:gallery' %}">Impact</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="{% url 'gallery:stories' %}">Impact Stories</a></li>
+                                    <li><a href="{% url 'gallery:gallery' %}">Photo Gallery</a></li>
+                                </ul>
+                            </li>
+                            
+                            <li><a href="{% url 'blog:list' %}">News & Blog</a></li>
+                            
+                            <li>
+                                <a href="{% url 'get_involved' %}">Get Involved</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="{% url 'get_involved' %}#donate">Donate</a></li>
+                                    <li><a href="{% url 'volunteers:volunteer' %}">Volunteer</a></li>
+                                    <li><a href="{% url 'get_involved' %}#partner">Partner With Us</a></li>
+                                </ul>
+                            </li>
+                            
+                            <li><a href="{% url 'contact' %}">Contact</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages-container">
+        <div class="container">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+   <!-- Footer -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-content">
+            <!-- About Section -->
+            <div class="footer-section">
+                <h3>About Grace Link</h3>
+                <p>Grace Link Springs of Hope Organization is committed to promoting sustainable development and poverty eradication through inclusivity, empowerment, advocacy, and community-driven initiatives.</p>
+                <p><strong>Motto:</strong> Inclusion for Sustainable Change!</p>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="{% url 'about' %}">About Us</a></li>
+                    <li><a href="{% url 'programs:list' %}">Our Programs</a></li>
+                    <li><a href="{% url 'gallery:stories' %}">Impact Stories</a></li>
+                    <li><a href="{% url 'blog:list' %}">News & Updates</a></li>
+                    <li><a href="{% url 'volunteers:volunteer' %}">Volunteer</a></li>
+                    <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <!-- Programs -->
+            <div class="footer-section">
+                <h3>Our Programs</h3>
+                <ul class="footer-links">
+                    <li><a href="{% url 'programs:list' %}?type=grasp_academy">GRASP Academy</a></li>
+                    <li><a href="{% url 'programs:list' %}?type=elderly_care">Elderly Care & Dementia Awareness</a></li>
+                    <li><a href="{% url 'programs:list' %}?type=youth_empowerment">Youth & Women Empowerment</a></li>
+                    <li><a href="{% url 'programs:list' %}?type=community_dev">Community Development</a></li>
+                </ul>
+            </div>
+            
+            <!-- Contact Info -->
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><strong>Address:</strong><br>Mabirikani, Bofa Road<br>Kilifi North, Kilifi County<br>Kenya</p>
+                <p><strong>Email:</strong><br>graspecenter@gmail.com</p>
+                <p><strong>Phone:</strong><br>+254 725 758 842<br>+254 739 789 026</p>
+                
+                <!-- Social Icons -->
+                <div class="footer-social">
+                    <!-- Facebook -->
+                    <a href="https://web.facebook.com/profile.php?id=61583057136603"
+                       target="_blank" rel="noopener"
+                       class="social-link facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/254725758842"
+                       target="_blank" rel="noopener"
+                       class="social-link whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+        <p>&copy; 2025 Grace Link Springs of Hope Organization. All rights reserved.</p>
+    </div>
+</footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mainNav = document.getElementById('mainNav');
+        
+        if (mobileMenuToggle) {
+            mobileMenuToggle.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+            });
+        }
+        
+        // Hero Slider
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            heroSlides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % heroSlides.length;
+            showSlide(currentSlide);
+        }
+        
+        if (heroSlides.length > 1) {
+            setInterval(nextSlide, 5000); // Change slide every 5 seconds
+        }
+        
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

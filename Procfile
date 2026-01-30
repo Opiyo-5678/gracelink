@@ -1,0 +1,1 @@
+web: gunicorn gracelink.wsgi --log-file -

@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Volunteer With Us - Grace Link Springs of Hope{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); padding: 4rem 0; color: white; text-align: center;">
+    <div class="container">
+        <h1 style="color: white; margin-bottom: 0.5rem;">Become a Volunteer</h1>
+        <p style="font-size: 1.25rem;">Join us in making a difference in our community</p>
+    </div>
+</section>
+
+<!-- Volunteer Info -->
+<section class="section">
+    <div class="container">
+        <div style="max-width: 800px; margin: 0 auto; text-align: center; margin-bottom: 3rem;">
+            <h2>Why Volunteer With Us?</h2>
+            <p style="font-size: 1.125rem; line-height: 1.8;">
+                Your time and skills can make a tremendous difference in the lives of vulnerable children, elderly persons, youth, and families. Whether you can spare a few hours a week or want to commit to a longer-term engagement, we welcome you!
+            </p>
+        </div>
+        
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-content text-center">
+                    <h3 style="color: var(--color-accent);">Make an Impact</h3>
+                    <p>Directly contribute to transforming lives in your community</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content text-center">
+                    <h3 style="color: var(--color-secondary);">Gain Experience</h3>
+                    <p>Develop new skills and gain valuable experience</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content text-center">
+                    <h3 style="color: var(--color-primary);">Join a Community</h3>
+                    <p>Connect with like-minded people passionate about change</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Volunteer Form -->
+<section class="section section-gray">
+    <div class="container">
+        <div style="max-width: 700px; margin: 0 auto;">
+            <div class="card">
+                <div class="card-content">
+                    <h2 class="text-center mb-3">Volunteer Application Form</h2>
+                    
+                    <form method="post" action="{% url 'volunteers:volunteer' %}">
+                        {% csrf_token %}
+                        
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="first_name" class="form-label">First Name *</label>
+                                <input type="text" id="first_name" name="first_name" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="last_name" class="form-label">Last Name *</label>
+                                <input type="text" id="last_name" name="last_name" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="location" class="form-label">City/Town *</label>
+                            <input type="text" id="location" name="location" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="area_of_interest" class="form-label">Area of Interest *</label>
+                            <select id="area_of_interest" name="area_of_interest" class="form-control" required>
+                                <option value="">Select an area...</option>
+                                <option value="education">Education & Mentorship</option>
+                                <option value="elderly_care">Elderly Care & Support</option>
+                                <option value="health">Health & Awareness Campaigns</option>
+                                <option value="fundraising">Fundraising & Resource Mobilization</option>
+                                <option value="admin">Administrative Support</option>
+                                <option value="tech">Technical/IT Support</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="availability" class="form-label">Availability *</label>
+                            <select id="availability" name="availability" class="form-control" required>
+                                <option value="">Select availability...</option>
+                                <option value="weekdays">Weekdays</option>
+                                <option value="weekends">Weekends</option>
+                                <option value="flexible">Flexible</option>
+                                <option value="full_time">Full Time</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="skills" class="form-label">Skills & Expertise *</label>
+                            <textarea id="skills" name="skills" class="form-control" rows="4" placeholder="Tell us about your skills and what you can offer..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="motivation" class="form-label">Why do you want to volunteer with us? *</label>
+                            <textarea id="motivation" name="motivation" class="form-control" rows="4" placeholder="Share your motivation..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="previous_experience" class="form-label">Previous Volunteering Experience (Optional)</label>
+                            <textarea id="previous_experience" name="previous_experience" class="form-control" rows="3" placeholder="Any previous volunteering experience..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="how_did_you_hear" class="form-label">How did you hear about us? (Optional)</label>
+                            <input type="text" id="how_did_you_hear" name="how_did_you_hear" class="form-control" placeholder="e.g., Social media, Friend, Website...">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- What Happens Next -->
+<section class="section">
+    <div class="container">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 class="text-center mb-3">What Happens Next?</h2>
+            <div class="grid-3">
+                <div class="text-center">
+                    <h3 style="color: var(--color-accent); font-size: 3rem; margin-bottom: 0.5rem;">1</h3>
+                    <h4>Application Review</h4>
+                    <p>We review your application within 3-5 business days</p>
+                </div>
+                <div class="text-center">
+                    <h3 style="color: var(--color-secondary); font-size: 3rem; margin-bottom: 0.5rem;">2</h3>
+                    <h4>Interview</h4>
+                    <p>We'll contact you for a brief interview or orientation</p>
+                </div>
+                <div class="text-center">
+                    <h3 style="color: var(--color-primary); font-size: 3rem; margin-bottom: 0.5rem;">3</h3>
+                    <h4>Get Started</h4>
+                    <p>Begin your volunteering journey with us!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Questions -->
+<section class="section section-gray">
+    <div class="container text-center">
+        <h2>Have Questions?</h2>
+        <p style="font-size: 1.125rem; margin-bottom: 2rem;">We're here to help! Contact us for more information about volunteering opportunities.</p>
+        <a href="{% url 'contact' %}" class="btn btn-accent btn-lg">Contact Us</a>
+    </div>
+</section>
+
+{% endblock %}

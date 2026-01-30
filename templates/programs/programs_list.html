@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Programs - Grace Link Springs of Hope{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); padding: 4rem 0; color: white; text-align: center;">
+    <div class="container">
+        <h1 style="color: white; margin-bottom: 0.5rem;">Our Programs</h1>
+        <p style="font-size: 1.25rem;">Comprehensive support for vulnerable communities</p>
+    </div>
+</section>
+
+<!-- Programs Section -->
+<section class="section">
+    <div class="container">
+        {% if programs %}
+        <div class="grid-2">
+            {% for program in programs %}
+            <div class="card">
+                <img src="{{ program.image.url }}" alt="{{ program.name }}" class="card-image">
+                <div class="card-content">
+                    <h3 class="card-title">{{ program.name }}</h3>
+                    {% if program.tagline %}
+                    <p class="card-meta" style="color: var(--color-accent); font-weight: 600;">{{ program.tagline }}</p>
+                    {% endif %}
+                    <p class="card-text">{{ program.description|truncatewords:30 }}</p>
+                    <a href="{% url 'programs:detail' program.pk %}" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center" style="padding: 4rem 0;">
+            <h3>No Programs Available Yet</h3>
+            <p>Check back soon for our programs, or <a href="{% url 'contact' %}">contact us</a> for more information.</p>
+            <p style="margin-top: 2rem;"><a href="{% url 'home' %}" class="btn btn-primary">Return to Homepage</a></p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="section section-gray">
+    <div class="container text-center">
+        <h2>Want to Support Our Programs?</h2>
+        <p style="font-size: 1.125rem; margin-bottom: 2rem;">Your support helps us reach more people in need.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'get_involved' %}#donate" class="btn btn-accent btn-lg">Donate Now</a>
+            <a href="{% url 'volunteers:volunteer' %}" class="btn btn-primary btn-lg">Volunteer</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

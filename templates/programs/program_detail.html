@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ program.name }} - Grace Link Springs of Hope{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); padding: 4rem 0; color: white; text-align: center;">
+    <div class="container">
+        <h1 style="color: white; margin-bottom: 0.5rem;">{{ program.name }}</h1>
+        {% if program.tagline %}
+        <p style="font-size: 1.25rem;">{{ program.tagline }}</p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Program Details -->
+<section class="section">
+    <div class="container">
+        <div class="grid-2">
+            <div>
+                <img src="{{ program.image.url }}" alt="{{ program.name }}" style="width: 100%; border-radius: 8px;">
+            </div>
+            
+            <div>
+                <h2>About This Program</h2>
+                <p style="font-size: 1.125rem; line-height: 1.8;">{{ program.description }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Objectives -->
+<section class="section section-gray">
+    <div class="container">
+        <h2 class="text-center mb-3">Program Objectives</h2>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="card">
+                <div class="card-content">
+                    {{ program.objectives|linebreaks }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Target Beneficiaries -->
+<section class="section">
+    <div class="container">
+        <h2 class="text-center mb-3">Who We Serve</h2>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="card">
+                <div class="card-content">
+                    {{ program.target_beneficiaries|linebreaks }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Activities -->
+{% if activities %}
+<section class="section section-gray">
+    <div class="container">
+        <h2 class="text-center mb-3">Program Activities</h2>
+        <div class="grid-2">
+            {% for activity in activities %}
+            <div class="card">
+                <div class="card-content">
+                    <h3 class="card-title">{{ activity.title }}</h3>
+                    <p class="card-text">{{ activity.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Call to Action -->
+<section class="section" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); color: white; text-align: center; padding: 4rem 0;">
+    <div class="container">
+        <h2 style="color: white; margin-bottom: 1rem;">Support This Program</h2>
+        <p style="font-size: 1.25rem; margin-bottom: 2rem;">Help us make a greater impact in the community</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'get_involved' %}#donate" class="btn btn-accent btn-lg">Donate</a>
+            <a href="{% url 'volunteers:volunteer' %}" class="btn btn-outline btn-lg" style="border-color: white; color: white;">Volunteer</a>
+            <a href="{% url 'contact' %}" class="btn btn-outline btn-lg" style="border-color: white; color: white;">Contact Us</a>
+        </div>
+    </div>
+</section>
+
+<!-- Back to Programs -->
+<section class="section">
+    <div class="container text-center">
+        <a href="{% url 'programs:list' %}" class="btn btn-secondary">← Back to All Programs</a>
+    </div>
+</section>
+
+{% endblock %}

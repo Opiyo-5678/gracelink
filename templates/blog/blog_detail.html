@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} - Grace Link Springs of Hope{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); padding: 4rem 0; color: white; text-align: center;">
+    <div class="container">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <p style="font-size: 1rem; margin-bottom: 1rem;">{{ post.category.name }} | {{ post.published_date|date:"F j, Y" }}</p>
+            <h1 style="color: white; margin-bottom: 1rem;">{{ post.title }}</h1>
+            <p style="font-size: 1.125rem;">By {{ post.author }}</p>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Image -->
+<section class="section" style="padding-top: 0;">
+    <div class="container">
+        <div style="max-width: 1000px; margin: -3rem auto 0;">
+            <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" style="width: 100%; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.15);">
+        </div>
+    </div>
+</section>
+
+<!-- Post Content -->
+<section class="section">
+    <div class="container">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="card">
+                <div class="card-content" style="font-size: 1.125rem; line-height: 1.8;">
+                    {{ post.content|linebreaks }}
+                </div>
+            </div>
+            
+            <!-- Share & Meta -->
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--color-light-gray); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <p style="margin: 0; color: var(--color-gray);"><strong>Views:</strong> {{ post.views }}</p>
+                </div>
+                <div>
+                    <p style="margin: 0; color: var(--color-gray);"><strong>Category:</strong> <a href="{% url 'blog:list' %}?category={{ post.category.slug }}">{{ post.category.name }}</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Posts -->
+{% if related_posts %}
+<section class="section section-gray">
+    <div class="container">
+        <h2 class="text-center mb-3">Related Articles</h2>
+        <div class="grid-3">
+            {% for related in related_posts %}
+            <div class="card">
+                <img src="{{ related.featured_image.url }}" alt="{{ related.title }}" class="card-image">
+                <div class="card-content">
+                    <p class="card-meta">{{ related.published_date|date:"F j, Y" }}</p>
+                    <h3 class="card-title">{{ related.title }}</h3>
+                    <p class="card-text">{{ related.excerpt|truncatewords:15 }}</p>
+                    <a href="{% url 'blog:detail' related.slug %}" class="btn btn-secondary">Read More</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Back to Blog -->
+<section class="section">
+    <div class="container text-center">
+        <a href="{% url 'blog:list' %}" class="btn btn-secondary">← Back to All Posts</a>
+    </div>
+</section>
+
+{% endblock %}

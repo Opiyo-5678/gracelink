@@ -1,0 +1,213 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - Grace Link Springs of Hope{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); padding: 4rem 0; color: white; text-align: center;">
+    <div class="container">
+        <h1 style="color: white; margin-bottom: 0.5rem;">About Grace Link Springs of Hope</h1>
+        <p style="font-size: 1.25rem;">Inclusion for Sustainable Change!</p>
+    </div>
+</section>
+
+<!-- Our Story -->
+<section class="section" id="our-story">
+    <div class="container">
+        <h2 class="text-center mb-3">Our Story</h2>
+        <div class="grid-2">
+            <div>
+                <p>Grace Link Springs of Hope Organization began as a compassionate family-run nutritional center during the COVID-19 pandemic in 2020. What started as a response to the urgent needs of vulnerable children in Kilifi has evolved into a comprehensive community-based organization serving multiple vulnerable groups.</p>
+                <p>From our humble beginnings in a family residential house, we have grown to serve over 100 children through our GRASP Academy, providing education, nutrition, and holistic care to ultra-poor and at-risk families in Kilifi Township.</p>
+                <p>Today, Grace Link Springs of Hope stands as a beacon of hope, addressing not only children's needs but also championing elderly care, dementia awareness, youth empowerment, and community development initiatives across Kilifi County.</p>
+            </div>
+            <div>
+                <img src="{% static 'images/hero2.jpeg' %}" alt="Our Story" style="width: 100%; border-radius: 8px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Vision, Mission, Motto -->
+<section class="section section-gray" id="vision-mission">
+    <div class="container">
+        <h2 class="text-center mb-3">Vision, Mission & Core Values</h2>
+        
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-content">
+                    <h3 class="card-title" style="color: var(--color-accent);">Vision</h3>
+                    <p class="card-text">A society free from poverty, inequality, and discrimination, where all people of all ages live in dignity and participate fully in sustainable development.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-content">
+                    <h3 class="card-title" style="color: var(--color-secondary);">Mission</h3>
+                    <p class="card-text">To promote sustainable development and poverty eradication through inclusivity, empowerment, advocacy, and community-driven initiatives.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-content">
+                    <h3 class="card-title" style="color: var(--color-primary);">Motto</h3>
+                    <p class="card-text" style="font-size: 1.5rem; font-weight: 600; text-align: center; padding: 2rem 0;">Inclusion for Sustainable Change!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Core Values -->
+<section class="section" id="values">
+    <div class="container">
+        <h2 class="text-center mb-3">Our Core Values</h2>
+        
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-content">
+                    <h4>Integrity and Transparency</h4>
+                    <p>We operate with honesty and openness in all our dealings.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-content">
+                    <h4>Accountability and Good Governance</h4>
+                    <p>We take responsibility for our actions and ensure proper management.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-content">
+                    <h4>Equality and Inclusion</h4>
+                    <p>We value diversity and ensure everyone has a voice.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-content">
+                    <h4>Environmental Stewardship</h4>
+                    <p>We care for our environment for present and future generations.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-content">
+                    <h4>Partnership and Collaboration</h4>
+                    <p>We believe in working together to achieve greater impact.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-content">
+                    <h4>Empowerment and Participation</h4>
+                    <p>We enable communities to take charge of their own development.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Our Team -->
+<section class="section section-gray" id="team">
+    <div class="container">
+        <h2 class="text-center mb-3">Our Team</h2>
+        <p class="text-center mb-3">Meet the dedicated individuals leading Grace Link Springs of Hope</p>
+        
+        {% if team_members %}
+        <div class="grid-3">
+            {% for member in team_members %}
+            <div class="card">
+                {% if member.photo %}
+                <div class="card-image-wrapper">
+                    <img src="{{ member.photo.url }}" alt="{{ member.name }}" class="card-image">
+                </div>
+                {% endif %}
+                <div class="card-content">
+                    <h3 class="card-title">{{ member.name }}</h3>
+                    <p class="card-meta" style="color: var(--color-accent); font-weight: 600;">
+                        {{ member.get_position_display }}
+                    </p>
+                    {% if member.bio %}
+                    <p class="card-text">{{ member.bio|truncatewords:30 }}</p>
+                    {% endif %}
+                    {% if member.email %}
+                    <p><a href="mailto:{{ member.email }}">{{ member.email }}</a></p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center">
+            <p>Team information will be available soon.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+
+<!-- Key Focus Areas -->
+<section class="section">
+    <div class="container">
+        <h2 class="text-center mb-3">Our Key Focus Areas</h2>
+        
+        <div class="grid-2">
+            <div>
+                <h3>Education & Child Development</h3>
+                <ul style="line-height: 2;">
+                    <li>Quality early childhood education (GRASP Academy)</li>
+                    <li>Support for vulnerable and orphaned children</li>
+                    <li>Educational sponsorships and materials</li>
+                    <li>Teenage mothers support programs</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3>Elderly Care & Protection</h3>
+                <ul style="line-height: 2;">
+                    <li>Dementia awareness campaigns</li>
+                    <li>Elder abuse prevention and advocacy</li>
+                    <li>Home-based care for elderly persons</li>
+                    <li>Psychosocial support services</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3>Youth & Women Empowerment</h3>
+                <ul style="line-height: 2;">
+                    <li>Skills development and training</li>
+                    <li>Entrepreneurship and financial literacy</li>
+                    <li>Income-generating projects</li>
+                    <li>Leadership and civic education</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3>Community Development</h3>
+                <ul style="line-height: 2;">
+                    <li>Health awareness and SRHR education</li>
+                    <li>Climate action and environmental conservation</li>
+                    <li>WASH (Water, Sanitation, Hygiene) programs</li>
+                    <li>Community dialogues and advocacy</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="section" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); color: white; text-align: center; padding: 4rem 0;">
+    <div class="container">
+        <h2 style="color: white; margin-bottom: 1rem;">Partner With Us</h2>
+        <p style="font-size: 1.25rem; margin-bottom: 2rem;">Together, we can create lasting change in our communities.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'get_involved' %}" class="btn btn-accent btn-lg">Get Involved</a>
+            <a href="{% url 'contact' %}" class="btn btn-outline btn-lg" style="border-color: white; color: white;">Contact Us</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

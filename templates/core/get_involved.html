@@ -1,0 +1,249 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Get Involved - Grace Link Springs of Hope{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); padding: 4rem 0; color: white; text-align: center;">
+    <div class="container">
+        <h1 style="color: white; margin-bottom: 0.5rem;">Get Involved</h1>
+        <p style="font-size: 1.25rem;">Join us in transforming lives and building stronger communities</p>
+    </div>
+</section>
+
+<!-- Introduction -->
+<section class="section">
+    <div class="container text-center">
+        <h2>Your Support Makes a Difference</h2>
+        <p style="font-size: 1.125rem; max-width: 800px; margin: 0 auto;">
+            Whether through donations, volunteering your time, or partnering with us, every contribution helps us create lasting change in the lives of vulnerable children, elderly persons, youth, and families in Kilifi County.
+        </p>
+    </div>
+</section>
+
+<!-- Donate Section -->
+<section class="section section-gray" id="donate">
+    <div class="container">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="color: var(--color-accent); margin-bottom: 1rem;">Donate</h2>
+                <p style="font-size: 1.1rem;">Your financial support directly impacts the lives of those we serve. Every donation, no matter the size, helps us create lasting change.</p>
+            </div>
+            
+            <div class="card" style="margin-bottom: 2rem; padding: 2rem;">
+                <h3 style="color: var(--color-primary); margin-bottom: 1.5rem;">Your Donation Helps Us:</h3>
+                <ul style="line-height: 2; list-style-position: inside; padding-left: 0;">
+                    <li>Provide quality education to 100+ vulnerable children</li>
+                    <li>Offer meals and nutritional support</li>
+                    <li>Support elderly persons and dementia awareness programs</li>
+                    <li>Empower youth and women with skills training</li>
+                    <li>Maintain and expand our facilities</li>
+                </ul>
+            </div>
+            
+            <h3 style="margin-bottom: 1.5rem; color: var(--color-secondary);">Ways to Donate</h3>
+            
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <div class="card-content">
+                    <h4 style="color: var(--color-accent); margin-bottom: 1rem;">M-Pesa</h4>
+                    <p style="font-size: 1.05rem; line-height: 1.8;">
+                        <strong>Paybill Number:</strong> xxxxxxxx<br>
+                        <strong>Account Number:</strong> xxxxxxx
+                    </p>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <div class="card-content">
+                    <h4 style="color: var(--color-accent); margin-bottom: 1rem;">Bank Transfer</h4>
+                    <p style="font-size: 1.05rem; line-height: 1.8;">
+                        <strong>Bank:</strong> KCB Bank<br>
+                        <strong>Branch:</strong> Kilifi<br>
+                        <strong>Account Name:</strong> Grace Link Springs of Hope Organization<br>
+                        <strong>Account Number:</strong> xxxxxxx
+                    </p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-content">
+                    <h4 style="color: var(--color-accent); margin-bottom: 1rem;">In-Kind Donations</h4>
+                    <p style="margin-bottom: 1rem;">We also accept donations of:</p>
+                    <ul style="line-height: 2; list-style-position: inside; padding-left: 0;">
+                        <li>Educational materials (books, stationery)</li>
+                        <li>Food items and nutritional supplies</li>
+                        <li>Clothing and bedding</li>
+                        <li>Medical supplies</li>
+                        <li>Furniture and equipment</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2.5rem;">
+                <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">Contact Us to Donate</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Volunteer Section -->
+<section class="section" id="volunteer">
+    <div class="container">
+        <div class="grid-2" style="gap: 3rem; align-items: center;">
+            <div>
+                <img src="{% static 'images/hero1.jpeg' %}" alt="Volunteer with us" style="width: 100%; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+            </div>
+            
+            <div>
+                <h2 style="color: var(--color-secondary); margin-bottom: 1rem;">Volunteer</h2>
+                <p style="font-size: 1.05rem; margin-bottom: 2rem;">Your time and skills can make a tremendous difference. We welcome volunteers who are passionate about community development and social change.</p>
+                
+                <h3 style="margin-bottom: 1rem; color: var(--color-primary);">Volunteer Opportunities</h3>
+                <ul style="line-height: 2; list-style-position: inside; padding-left: 0;">
+                    <li><strong>Education & Mentorship:</strong> Teach, tutor, or mentor children and youth</li>
+                    <li><strong>Elderly Care:</strong> Visit and support elderly persons in the community</li>
+                    <li><strong>Health Awareness:</strong> Participate in health campaigns and education</li>
+                    <li><strong>Fundraising:</strong> Help organize events and resource mobilization</li>
+                    <li><strong>Administrative Support:</strong> Assist with office tasks and documentation</li>
+                    <li><strong>Technical Skills:</strong> IT, design, photography, videography</li>
+                </ul>
+                
+                <div style="margin-top: 2rem;">
+                    <a href="{% url 'volunteers:volunteer' %}" class="btn btn-secondary btn-lg">Apply to Volunteer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Partnership Section -->
+<section class="section section-gray" id="partner">
+    <div class="container">
+        <h2 class="text-center" style="color: var(--color-primary); margin-bottom: 1rem;">Partner With Us</h2>
+        <p class="text-center" style="font-size: 1.125rem; max-width: 800px; margin: 0 auto 3rem;">
+            We believe in the power of collaboration. Partner with us to amplify impact and create sustainable change.
+        </p>
+        
+        <div class="grid-3" style="gap: 2rem;">
+            <div class="card" style="height: 100%;">
+                <div class="card-content">
+                    <h3 style="color: var(--color-accent); margin-bottom: 1rem;">Corporate Partnerships</h3>
+                    <p style="margin-bottom: 1rem;">Join us as a corporate partner through:</p>
+                    <ul style="line-height: 2; list-style-position: inside; padding-left: 0;">
+                        <li>Corporate Social Responsibility (CSR) programs</li>
+                        <li>Employee volunteering programs</li>
+                        <li>Sponsorships and grants</li>
+                        <li>In-kind donations</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card" style="height: 100%;">
+                <div class="card-content">
+                    <h3 style="color: var(--color-accent); margin-bottom: 1rem;">NGO & Government Partnerships</h3>
+                    <p style="margin-bottom: 1rem;">Collaborate with us on:</p>
+                    <ul style="line-height: 2; list-style-position: inside; padding-left: 0;">
+                        <li>Joint program implementation</li>
+                        <li>Research and advocacy</li>
+                        <li>Capacity building initiatives</li>
+                        <li>Policy development</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card" style="height: 100%;">
+                <div class="card-content">
+                    <h3 style="color: var(--color-accent); margin-bottom: 1rem;">Community Partnerships</h3>
+                    <p style="margin-bottom: 1rem;">Work with us through:</p>
+                    <ul style="line-height: 2; list-style-position: inside; padding-left: 0;">
+                        <li>Community groups and committees</li>
+                        <li>Faith-based organizations</li>
+                        <li>Schools and educational institutions</li>
+                        <li>Local businesses</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center" style="margin-top: 3rem;">
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">Explore Partnership Opportunities</a>
+        </div>
+    </div>
+</section>
+
+<!-- Other Ways to Help -->
+<section class="section">
+    <div class="container">
+        <h2 class="text-center" style="margin-bottom: 3rem; color: var(--color-secondary);">Other Ways to Help</h2>
+        
+        <div class="grid-2" style="gap: 2rem;">
+            <div class="card" style="height: 100%;">
+                <div class="card-content">
+                    <h3 style="color: var(--color-accent); margin-bottom: 1rem;">Spread the Word</h3>
+                    <p style="margin-bottom: 1rem;">Help us reach more people by:</p>
+                    <ul style="line-height: 2; list-style-position: inside; padding-left: 0;">
+                        <li>Sharing our social media posts</li>
+                        <li>Telling friends and family about our work</li>
+                        <li>Writing about us in your blog or publication</li>
+                        <li>Inviting us to speak at events</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card" style="height: 100%;">
+                <div class="card-content">
+                    <h3 style="color: var(--color-accent); margin-bottom: 1rem;">Organize a Fundraiser</h3>
+                    <p style="margin-bottom: 1rem;">Host a fundraising event:</p>
+                    <ul style="line-height: 2; list-style-position: inside; padding-left: 0;">
+                        <li>Birthday or celebration fundraisers</li>
+                        <li>Community events (walks, runs, concerts)</li>
+                        <li>School or workplace campaigns</li>
+                        <li>Online fundraising campaigns</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card" style="height: 100%;">
+                <div class="card-content">
+                    <h3 style="color: var(--color-accent); margin-bottom: 1rem;">Advocate</h3>
+                    <p style="margin-bottom: 1rem;">Use your voice to:</p>
+                    <ul style="line-height: 2; list-style-position: inside; padding-left: 0;">
+                        <li>Raise awareness about dementia ("Dementia is not witchcraft")</li>
+                        <li>Speak out against elder abuse</li>
+                        <li>Promote children's rights and education</li>
+                        <li>Support community development initiatives</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card" style="height: 100%;">
+                <div class="card-content">
+                    <h3 style="color: var(--color-accent); margin-bottom: 1rem;">Visit Us</h3>
+                    <p style="margin-bottom: 1rem;">Come see our work firsthand:</p>
+                    <ul style="line-height: 2; list-style-position: inside; padding-left: 0;">
+                        <li>Visit GRASP Academy</li>
+                        <li>Attend our community programs</li>
+                        <li>Participate in awareness campaigns</li>
+                        <li>Meet the people we serve</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="section" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); color: white; text-align: center; padding: 4rem 0;">
+    <div class="container">
+        <h2 style="color: white; margin-bottom: 1rem;">Ready to Get Started?</h2>
+        <p style="font-size: 1.25rem; margin-bottom: 2rem;">Every action counts. Choose how you'd like to help today.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'contact' %}" class="btn btn-accent btn-lg">Contact Us</a>
+            <a href="{% url 'volunteers:volunteer' %}" class="btn btn-outline btn-lg" style="border: 2px solid white; color: white; background: transparent;">Apply to Volunteer</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

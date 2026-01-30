@@ -1,0 +1,88 @@
+# Grace Link - Recommended .gitignore for a Django project
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+.eggs/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.coverage
+.pytest_cache/
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Static and media files (collected / uploads)
+/staticfiles/
+/media/
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# dotenv environment variables
+.env
+.env.*
+
+# Editor directories and files
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python specific
+.mypy_cache/
+.pyre/
+
+# PyInstaller
+dist/
+build/
+
+# node
+node_modules/
+
+# Misc
+*.pot
+*.mo
+*.pem
+*.key
+
+# Log files
+*.log
+
+# Secrets
+secrets.json
+
+# Keep venv/ ignored if created inside project; note: there's already a venv/.gitignore
+# End of file

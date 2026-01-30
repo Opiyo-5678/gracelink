@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Grace Link Springs of Hope{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+    {% if hero_slides %}
+        {% for slide in hero_slides %}
+        <div class="hero-slide {% if forloop.first %}active{% endif %}">
+            <img src="{{ slide.image.url }}" alt="{{ slide.title }}" class="hero-image">
+            <div class="container hero-content">
+                <h1>{{ slide.title }}</h1>
+                <p>{{ slide.subtitle }}</p>
+                <a href="{{ slide.cta_link }}" class="btn btn-accent btn-lg">{{ slide.cta_text }}</a>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <!-- Default Hero Content -->
+        <div class="hero-slide active">
+            <img src="{% static 'images/hero2.jpeg' %}" alt="Grace Link Springs of Hope" class="hero-image">
+            <div class="container hero-content">
+                <h1>Empowering Communities, Transforming Lives</h1>
+                <p>Building a society free from poverty, inequality, and discrimination through education, care, and sustainable development.</p>
+                <a href="{% url 'get_involved' %}" class="btn btn-accent btn-lg">Get Involved</a>
+            </div>
+        </div>
+    {% endif %}
+</section>
+
+<!-- Impact Statistics -->
+<section class="impact-stats">
+    <div class="container">
+        <div class="text-center mb-3">
+            <h2>Our Impact</h2>
+            <p>Making a difference in the lives of vulnerable communities</p>
+        </div>
+        
+        <div class="stats-grid">
+            {% if impact_stats %}
+                {% for stat in impact_stats %}
+                <div class="stat-item">
+                    <div class="stat-value">{{ stat.value }}</div>
+                    <div class="stat-label">{{ stat.label }}</div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="stat-item">
+                    <div class="stat-value">100+</div>
+                    <div class="stat-label">Children Supported</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">200+</div>
+                    <div class="stat-label">Elderly Persons Reached</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Active Programs</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">50+</div>
+                    <div class="stat-label">Community Partners</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="section">
+    <div class="container">
+        <div class="grid-2">
+            <div>
+                <h2>About Grace Link Springs of Hope</h2>
+                <p>Grace Link Springs of Hope Organization is a community-founded initiative addressing the educational, nutritional, and psychosocial needs of underprivileged children and vulnerable populations in Kilifi County, Kenya.</p>
+                <p>From our humble beginnings as a compassionate family-run nutritional center during COVID-19, we have evolved into a comprehensive community-based organization providing holistic support to children, elderly persons, youth, and women.</p>
+                <p><strong>Our Motto:</strong> <em>Inclusion for Sustainable Change!</em></p>
+                <a href="{% url 'about' %}" class="btn btn-primary">Learn More About Us</a>
+            </div>
+            <div>
+                <img src="{% static 'images/hero3.jpeg' %}" alt="About Grace Link" style="width: 100%; border-radius: 8px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Programs -->
+<section class="section section-gray">
+    <div class="container">
+        <div class="text-center mb-3">
+            <h2>Our Programs</h2>
+            <p>Comprehensive support for vulnerable communities</p>
+        </div>
+        
+        <div class="grid-3">
+            <!-- GRASP Academy -->
+            <div class="card">
+                <img src="{% static 'images/programs/hero4.jpeg' %}" alt="GRASP Academy" class="card-image">
+                <div class="card-content">
+                    <h3 class="card-title">GRASP Academy</h3>
+                    <p class="card-text">Providing quality education and holistic learning opportunities for children aged 2-12 years from ultra-poor and at-risk families.</p>
+                    <a href="{% url 'programs:list' %}?type=grasp_academy" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            
+            <!-- Elderly Care -->
+            <div class="card">
+                <img src="{% static 'images/programs/elderly.png' %}" alt="Elderly Care" class="card-image">
+                <div class="card-content">
+                    <h3 class="card-title">Elderly Care & Protection</h3>
+                    <p class="card-text">Combating elder abuse and promoting dementia awareness. Dementia is not witchcraft - every elder deserves dignity.</p>
+                    <a href="{% url 'programs:list' %}?type=elderly_care" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            
+            <!-- Youth Empowerment -->
+            <div class="card">
+                <img src="{% static 'images/programs/parenting.jpeg' %}" alt="Youth Empowerment" class="card-image">
+                <div class="card-content">
+                    <h3 class="card-title">Positive parenting Training programs</h3>
+                    <p class="card-text">Empowering youth, women, and teenage mothers with skills, entrepreneurship training, and livelihood support.</p>
+                    <a href="{% url 'programs:list' %}?type=youth_empowerment" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-3">
+            <a href="{% url 'programs:list' %}" class="btn btn-outline">View All Programs</a>
+        </div>
+    </div>
+</section>
+
+<!-- Impact Stories Preview -->
+{% if testimonials %}
+<section class="section">
+    <div class="container">
+        <div class="text-center mb-3">
+            <h2>Voices from Our Community</h2>
+            <p>Real stories of hope, transformation, and empowerment</p>
+        </div>
+        
+        <div class="grid-3">
+            {% for testimonial in testimonials %}
+            <div class="card">
+                {% if testimonial.photo %}
+                <img src="{{ testimonial.photo.url }}" alt="{{ testimonial.name }}" class="card-image">
+                {% endif %}
+                <div class="card-content">
+                    <p class="card-text">"{{ testimonial.content|truncatewords:30 }}"</p>
+                    <p class="card-meta"><strong>{{ testimonial.name }}</strong> - {{ testimonial.role }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-3">
+            <a href="{% url 'gallery:stories' %}" class="btn btn-outline">Read More Stories</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Latest News & Updates -->
+{% if recent_posts %}
+<section class="section section-gray">
+    <div class="container">
+        <div class="text-center mb-3">
+            <h2>Latest News & Updates</h2>
+            <p>Stay informed about our work and impact</p>
+        </div>
+        
+        <div class="grid-3">
+            {% for post in recent_posts %}
+            <div class="card">
+                <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="card-image">
+                <div class="card-content">
+                    <p class="card-meta">{{ post.published_date|date:"F j, Y" }} | {{ post.category.name }}</p>
+                    <h3 class="card-title">{{ post.title }}</h3>
+                    <p class="card-text">{{ post.excerpt|truncatewords:20 }}</p>
+                    <a href="{% url 'blog:detail' post.slug %}" class="btn btn-secondary">Read More</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-3">
+            <a href="{% url 'blog:list' %}" class="btn btn-outline">View All News</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Call to Action -->
+<section class="section" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); color: white; text-align: center; padding: 4rem 0;">
+    <div class="container">
+        <h2 style="color: white; margin-bottom: 1rem;">Join Us in Making a Difference</h2>
+        <p style="font-size: 1.25rem; margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+            Every contribution counts. Whether you donate, volunteer, or spread the word, you're helping us build a society where everyone lives in dignity and participates fully in sustainable development.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'get_involved' %}#donate" class="btn btn-accent btn-lg">Donate Now</a>
+            <a href="{% url 'volunteers:volunteer' %}" class="btn btn-outline btn-lg" style="border-color: white; color: white;">Become a Volunteer</a>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Preview -->
+{% if gallery_images %}
+<section class="section">
+    <div class="container">
+        <div class="text-center mb-3">
+            <h2>Photo Gallery</h2>
+            <p>Capturing moments of impact and transformation</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+            {% for image in gallery_images %}
+            <div style="position: relative; overflow: hidden; border-radius: 8px; height: 250px;">
+                <img src="{{ image.image.url }}" alt="{{ image.title }}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); padding: 1rem; color: white;">
+                    <h4 style="color: white; margin: 0; font-size: 1rem;">{{ image.title }}</h4>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-3">
+            <a href="{% url 'gallery:gallery' %}" class="btn btn-outline">View Full Gallery</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}
